@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="region" type="String"><default>м. Київ</default></entry>
+    <entry name="targets" type="Bool"><default>true</default></entry>
+    <entry name="notifications" type="Bool"><default>false</default></entry>
+    <entry name="sound" type="Bool"><default>false</default></entry>
+  </group>
+</kcfg>

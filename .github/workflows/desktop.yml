@@ -1,0 +1,48 @@
+name: Desktop
+on:
+  push:
+    branches: [desktop/windows-linux, main]
+    paths: ['Desktop/**', 'Shared/Resources/**', '.github/workflows/desktop.yml']
+  pull_request:
+    paths: ['Desktop/**', 'Shared/Resources/**', '.github/workflows/desktop.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Windows'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_msvc2022_64
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev libx11-dev libxfce4panel-2.0-dev libglib2.0-bin
+      - run: cmake -S Desktop -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel 2
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - if: runner.os == 'Windows'
+        run: |
+          mkdir package
+          Copy-Item build/Release/ua-alert.exe package/
+          windeployqt --release --no-translations package/ua-alert.exe
+      - if: runner.os == 'Linux'
+        run: cmake --install build --prefix package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ua-alert-${{ matrix.os }}
+          path: package/
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ua-alert-shells
+          path: |
+            build/shells/*.plasmoid
+            build/shells/*.zip

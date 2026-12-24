@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.advascript.uaalert",
+    "Name": "UA Alert",
+    "Description": "Air alert map of Ukraine · Тривога UA",
+    "Description[uk]": "Карта повітряних тривог України",
+    "Icon": "map-globe",
+    "Category": "Utilities",
+    "Version": "0.4.2",
+    "Authors": [{"Name": "AdvaScript"}],
+    "Website": "https://github.com/AdvaScript/ua-alert-widget"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-API": "declarativeappletscript",
+  "X-Plasma-MainScript": "ui/main.qml"
+}
