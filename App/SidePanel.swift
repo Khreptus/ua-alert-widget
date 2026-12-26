@@ -169,6 +169,11 @@ struct SidePanelView: View {
     }
 
     private var footer: some View {
+        VStack(spacing: 10) {
+        Toggle(isOn: $prefs.sidePanelEdge) {
+            Text("Відкривати панель біля правого краю екрана").font(.system(size: 12)).foregroundStyle(.white.opacity(0.75))
+        }
+        .toggleStyle(.switch).controlSize(.mini)
         HStack(spacing: 8) {
             Button { AppDelegate.shared?.showSettings() } label: {
                 Label("Налаштування", systemImage: "gearshape").font(.system(size: 12, weight: .semibold)).frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -178,6 +183,7 @@ struct SidePanelView: View {
                 Text("Відкрити dimap.live ↗").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Theme.blue))
             }
+        }
         }
     }
 }

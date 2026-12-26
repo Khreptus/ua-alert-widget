@@ -54,7 +54,7 @@ final class Prefs: ObservableObject {
             "showTargets": true, "showThreat": true, "mapMode": MapMode.raions.rawValue,
             "sirenOnAlert": true, "sirenOnHighThreat": true, "bannerOnThreat": true, "sirenOnThreat": false, "notifyRecon": true, "chimeOnClear": true,
             "volume": 0.8, "sirenSeconds": 30.0,
-            "showDesktopWidget": true, "widgetSize": WidgetSize.large.rawValue, "widgetScale": 1.0, "widgetOnTop": false, "compactMode": true, "notchNotifications": true, "sidePanelEdge": true, "notchOngoing": false,
+            "showDesktopWidget": true, "widgetSize": WidgetSize.large.rawValue, "widgetScale": 1.0, "widgetOnTop": false, "compactMode": true, "notchNotifications": true, "sidePanelEdge": false, "notchOngoing": false,
         ])
         cityID = d.string(forKey: "cityID") ?? ""
         customPoint = d.data(forKey: "customPoint").flatMap { try? JSONDecoder().decode(CustomPoint.self, from: $0) }
@@ -75,6 +75,8 @@ final class Prefs: ObservableObject {
         widgetOnTop = d.bool(forKey: "widgetOnTop")
         compactMode = d.bool(forKey: "compactMode")
         notchNotifications = d.bool(forKey: "notchNotifications")
+        // Edge trigger is now opt-in: switch it off once for existing installs.
+        if !d.bool(forKey: "migr.sidePanelEdgeOff") { d.set(false, forKey: "sidePanelEdge"); d.set(true, forKey: "migr.sidePanelEdgeOff") }
         sidePanelEdge = d.bool(forKey: "sidePanelEdge")
         notchOngoing = d.bool(forKey: "notchOngoing")
     }
