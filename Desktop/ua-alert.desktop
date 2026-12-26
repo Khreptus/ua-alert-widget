@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=UA Alert
+Name[uk]=Тривога UA
+Exec=ua-alert
+Icon=ua-alert
+Categories=Utility;
+Terminal=false

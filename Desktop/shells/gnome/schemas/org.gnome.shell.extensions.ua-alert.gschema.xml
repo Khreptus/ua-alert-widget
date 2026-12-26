@@ -1,0 +1,8 @@
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ua-alert" path="/org/gnome/shell/extensions/ua-alert/">
+    <key name="region" type="s"><default>'м. Київ'</default></key>
+    <key name="targets" type="b"><default>true</default></key>
+    <key name="notifications" type="b"><default>false</default></key>
+    <key name="sound" type="b"><default>false</default></key>
+  </schema>
+</schemalist>

@@ -1,0 +1,11 @@
+[Xfce Panel]
+Type=X-XFCE-PanelPlugin
+Encoding=UTF-8
+Name=UA Alert
+Comment=Show or hide the desktop air alert map
+Comment[uk]=Показати або приховати карту повітряних тривог
+Icon=ua-alert
+X-XFCE-Module=ua-alert
+X-XFCE-Internal=false
+X-XFCE-API=2.0
+X-XFCE-Unique=true

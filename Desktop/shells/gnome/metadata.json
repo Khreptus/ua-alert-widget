@@ -1,0 +1,8 @@
+{
+  "uuid": "ua-alert@advascript",
+  "name": "UA Alert",
+  "settings-schema": "org.gnome.shell.extensions.ua-alert",
+  "description": "Карта повітряних тривог на робочому столі",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "url": "https://github.com/AdvaScript/ua-alert-widget"
+}

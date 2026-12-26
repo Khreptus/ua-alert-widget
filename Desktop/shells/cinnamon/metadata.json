@@ -1,0 +1,7 @@
+{
+  "uuid": "ua-alert@advascript",
+  "name": "UA Alert",
+  "description": "Карта повітряних тривог України",
+  "max-instances": 4,
+  "prevent-decorations": true
+}
